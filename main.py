@@ -1,6 +1,8 @@
 import math
+import os
 import random
 import sys
+import traceback
 import pygame
 
 from settings import WIDTH, HEIGHT, TARGET_FPS, TILE, MAP_COLS, MAP_ROWS
@@ -14,6 +16,21 @@ from world import (
 )
 from combat import spawn_particles, toggle_morph, fire_weapon
 from renderer import draw_game
+
+CRASH_LOG_PATH = "/sdcard/Download/metroid_crash.txt"
+
+
+def _write_crash_log(exc_text: str) -> None:
+    try:
+        os.makedirs(os.path.dirname(CRASH_LOG_PATH), exist_ok=True)
+        with open(CRASH_LOG_PATH, "w", encoding="utf-8") as f:
+            f.write(exc_text)
+    except Exception:
+        try:
+            with open("metroid_crash.txt", "w", encoding="utf-8") as f:
+                f.write(exc_text)
+        except Exception:
+            pass
 
 
 def get_touch_buttons():
@@ -1117,4 +1134,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception:
+        _write_crash_log(traceback.format_exc())
+        raise
