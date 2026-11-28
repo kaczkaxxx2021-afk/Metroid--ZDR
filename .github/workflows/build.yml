@@ -23,7 +23,7 @@ jobs:
 
       - name: Configure NDK 25b and SDK license
         run: |
-          printf "\nandroid.ndk = 25b\nandroid.accept_sdk_license = True\n" >> buildozer.spec
+          sed -i 's/\[app\]/[app]\nandroid.ndk = 25b\nandroid.accept_sdk_license = True/' buildozer.spec
 
       - name: Build with Buildozer
         run: buildozer -v android debug
