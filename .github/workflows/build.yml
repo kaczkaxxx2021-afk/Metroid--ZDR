@@ -27,7 +27,12 @@ jobs:
           sed -i 's/^requirements = .*/requirements = python3/' buildozer.spec
 
       - name: Build with Buildozer
-        run: buildozer -v android debug
+        env:
+          JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+        run: |
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          buildozer -v android debug
 
       - uses: actions/upload-artifact@v4
         with:
