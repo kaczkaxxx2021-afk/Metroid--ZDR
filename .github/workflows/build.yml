@@ -18,13 +18,13 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential git zip unzip openjdk-17-jdk python3-pip autoconf automake libtool patch ccache pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          sudo apt-get install -y build-essential git zip unzip openjdk-17-jdk python3-pip autoconf automake libtool patch ccache pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
           pip install --upgrade pip "setuptools<70" wheel buildozer cython==0.29.36
 
       - name: Configure buildozer.spec
         run: |
-          sed -i 's/\[app\]/[app]\nandroid.ndk = 25b\nandroid.api = 33\nandroid.minapi = 24\nandroid.accept_sdk_license = True/' buildozer.spec
-          sed -i 's/^requirements = .*/requirements = python3,pygame,sdl2_image,sdl2_mixer,sdl2_ttf/' buildozer.spec
+          sed -i 's/\[app\]/[app]\nandroid.ndk = 25b\nandroid.api = 33\nandroid.minapi = 24\nandroid.accept_sdk_license = True\np4a.python_version = 3.11.6/' buildozer.spec
+          sed -i 's/^requirements = .*/requirements = python3,pygame/' buildozer.spec
 
       - name: Build with Buildozer
         run: buildozer -v android debug
